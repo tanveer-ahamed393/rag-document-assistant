@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuMind — RAG Document Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div><strong>DocuMind</strong><span>RAG DOCUMENT ASSISTANT</span></div></div>
+      <div class="side-heading">KNOWLEDGE BASE</div>
+      <label class="upload-box" for="pdf-input">
+        <span class="upload-icon">＋</span>
+        <strong>Upload a PDF</strong>
+        <small id="upload-limit">Text-based PDF · Max 20 MB</small>
+      </label>
+      <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden>
+      <div class="documents-title"><span>Your documents</span><span id="doc-count">0</span></div>
+      <div id="documents-list" class="documents-list"><p class="muted">No documents uploaded yet.</p></div>
+      <div class="sidebar-note">Your documents are indexed locally in this app's SQLite database. AI requests are sent to the configured API provider.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="status-dot"></span> Your private knowledge workspace</div><a href="/docs" target="_blank">API docs ↗</a></header>
+      <section class="welcome" id="welcome">
+        <div class="eyebrow">YOUR DOCUMENTS, UNDERSTOOD</div>
+        <h1>Ask your documents<br><span>anything.</span></h1>
+        <p>Upload PDFs and get grounded answers with references to the pages they came from.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-question="Summarize the main points in my documents.">✦ Summarize my documents</button>
+          <button class="suggestion" data-question="What are the most important dates mentioned?">◷ Find important dates</button>
+          <button class="suggestion" data-question="List the key requirements or rules mentioned.">⌕ Find key requirements</button>
+        </div>
+      </section>
+      <section class="chat-area">
+        <div id="messages" class="messages"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="question" rows="1" placeholder="Ask a question about your uploaded PDFs..." required></textarea>
+          <button id="send-btn" type="submit" aria-label="Send question">↑</button>
+          <div class="composer-hint">AI can make mistakes. Verify important information against the cited document pages.</div>
+        </form>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
